@@ -1,0 +1,17 @@
+{
+  "name": "tabibi-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تطبيق طبيبي لحجز العيادات والبحث عن الأدوية في اليمن",
+  "scripts": {
+    "android:add": "npx cap add android",
+    "sync": "npx cap sync android",
+    "open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}

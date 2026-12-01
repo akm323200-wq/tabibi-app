@@ -1,0 +1,8 @@
+{
+  "appId": "ye.tabibi.app",
+  "appName": "طبيبي",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

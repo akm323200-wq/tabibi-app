@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طبيبي – حجز العيادات والأدوية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F7F7;--card:#fff;--ink:#12302F;--mute:#5E7776;--line:#D9E5E4;--pri:#0F6B66;--pri-d:#0A4B48;--tint:#E2F1EF;--ok:#1B8A55;--okbg:#DDF3E8;--no:#B93A2E;--nobg:#FBE4E1;--gold:#F2A93B;--onpri:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1A1A;--card:#142827;--ink:#E6F2F1;--mute:#93AFAD;--line:#244140;--pri:#3FB8AE;--pri-d:#2A9288;--tint:#173533;--ok:#52D18F;--okbg:#153A2A;--no:#FF8F82;--nobg:#3E1D1A;--onpri:#06201E}}
+:root[data-theme="dark"]{--bg:#0C1A1A;--card:#142827;--ink:#E6F2F1;--mute:#93AFAD;--line:#244140;--pri:#3FB8AE;--pri-d:#2A9288;--tint:#173533;--ok:#52D18F;--okbg:#153A2A;--no:#FF8F82;--nobg:#3E1D1A;--onpri:#06201E}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;font-size:16px;line-height:1.6}
+#app{max-width:440px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;background:var(--bg)}
+main{flex:1;padding:16px 16px 24px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-size:22px;font-weight:800}h2{font-size:18px;font-weight:700;margin:20px 0 10px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:24px;color:var(--pri)}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-style:normal;font-size:20px}
+select,.inp{width:100%;min-height:50px;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:0 14px}
+select{width:auto;max-width:150px;min-height:42px;font-size:14px}
+.search{position:relative}.search input{padding-inline-start:44px}
+.search span{position:absolute;inset-inline-start:14px;top:12px;font-size:18px;color:var(--mute)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.tile{border-radius:18px;padding:18px 14px;text-align:start;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.tile b{font-size:18px}.tile small{font-size:13px;opacity:.85}.tile em{font-style:normal;font-size:30px}
+.t1{background:var(--pri);color:var(--onpri)}.t2{background:var(--card);border:1.5px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.chip{flex:none;padding:8px 16px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-size:15px;min-height:40px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:var(--onpri);font-weight:700}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;display:block;width:100%;text-align:start}
+.row{display:flex;gap:12px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--pri);display:grid;place-items:center;font-size:26px;flex:none}
+.grow{flex:1;min-width:0}.mute{color:var(--mute);font-size:14px}.sp{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:700;color:var(--pri)}
+.ic{width:1em;height:1em;vertical-align:-.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mute .ic{color:var(--gold);fill:var(--gold)}
+.badge{padding:3px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}.no{background:var(--nobg);color:var(--no)}
+.btn{width:100%;min-height:52px;border-radius:14px;background:var(--pri);color:var(--onpri);font-weight:800;font-size:17px;margin-top:8px}
+.btn:disabled{opacity:.45}.btn.alt{background:var(--tint);color:var(--pri)}
+.days,.slots{display:flex;gap:8px;flex-wrap:wrap}
+.day{flex:1 0 28%;padding:8px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);text-align:center;font-size:14px;line-height:1.3}
+.day.on,.slot.on{background:var(--pri);border-color:var(--pri);color:var(--onpri)}
+.slot{flex:1 0 28%;min-height:44px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:500}
+.slot:disabled{opacity:.35;text-decoration:line-through}
+.back{color:var(--pri);font-weight:700;min-height:44px;margin-bottom:6px}
+.sw{position:relative;width:54px;height:30px;border-radius:99px;background:var(--line);flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw.on{background:var(--ok)}.sw.on::after{transform:translateX(-24px)}
+nav{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1.5px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{display:flex;flex-direction:column;align-items:center;font-size:12px;color:var(--mute);min-height:50px;gap:0}
+nav button span{font-size:22px;line-height:1.3}nav button.on{color:var(--pri);font-weight:800}
+.toast{position:fixed;inset-inline:16px;bottom:90px;max-width:408px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:14px;font-weight:700;text-align:center;z-index:9}
+.empty{text-align:center;padding:36px 12px;color:var(--mute)}
+.credit{text-align:center;font-size:13px;color:var(--mute);margin-top:24px}
+a.call{display:inline-block;margin-top:6px;color:var(--pri);font-weight:700;text-decoration:none}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rc{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:2px;min-height:116px}.rc em{font-style:normal;font-size:26px;color:var(--pri)}.rc small{color:var(--mute);font-size:13px;line-height:1.4}.rc.on{border-color:var(--pri);background:var(--tint)}.bw{background:var(--tint);color:var(--pri)}.bd{background:var(--line);color:var(--mute)}
+</style>
+\n<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0F6B66">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+</head>
+<body>
+<div id="app"><main id="m"></main><nav id="nav"></nav></div>
+<script>
+const GOVS=["أمانة العاصمة","صنعاء","عدن","تعز","إب","الحديدة","حضرموت","ذمار","حجة","صعدة","عمران","المحويت","ريمة","البيضاء","لحج","أبين","شبوة","مأرب","الجوف","الضالع","المهرة","سقطرى"];
+const SPECS=["باطنية","أطفال","نساء وولادة","عظام","جلدية","أسنان","عيون","قلب","أنف وأذن وحنجرة","جهاز هضمي","مسالك بولية","أعصاب","جراحة عامة","غدد وسكري","كلى","صدرية","نفسية","أورام","روماتيزم","تجميل وترميم","علاج طبيعي","تغذية","أوعية دموية","حساسية ومناعة","طب أسرة"];
+const DOCS=[
+{n:"د. سامي الحداد",s:"باطنية",g:"أمانة العاصمة",c:"مركز الشفاء الطبي",p:5000,r:4.8,t:3},
+{n:"د. هدى المقطري",s:"نساء وولادة",g:"عدن",c:"عيادة الأمل",p:6000,r:4.9,t:5},
+{n:"د. خالد الشرعبي",s:"أطفال",g:"تعز",c:"عيادة براعم",p:4000,r:4.7,t:2},
+{n:"د. نادية القاضي",s:"جلدية",g:"صنعاء",c:"مركز نقاء",p:5500,r:4.6,t:4},
+{n:"د. محمد باعباد",s:"قلب",g:"حضرموت",c:"مستشفى الرحمة",p:8000,r:4.9,t:6},
+{n:"د. أروى العنسي",s:"أسنان",g:"إب",c:"عيادة ابتسامة",p:3500,r:4.5,t:1},
+{n:"د. يوسف الصلوي",s:"عظام",g:"الحديدة",c:"مركز العافية",p:6500,r:4.7,t:3},
+{n:"د. سلمى الأهدل",s:"عيون",g:"ذمار",c:"عيادة البصر",p:4500,r:4.6,t:2},
+{n:"د. عمر البحري",s:"أنف وأذن وحنجرة",g:"صنعاء",c:"مركز السمع",p:5000,r:4.6,t:2},
+{n:"د. ليلى الوصابي",s:"جهاز هضمي",g:"إب",c:"عيادة الهضمية",p:5500,r:4.7,t:3},
+{n:"د. فهد الزبيدي",s:"مسالك بولية",g:"عدن",c:"مركز المسالك",p:6000,r:4.8,t:4},
+{n:"د. رنا الكبسي",s:"أعصاب",g:"أمانة العاصمة",c:"مركز الأعصاب",p:7000,r:4.7,t:5},
+{n:"د. طارق العمري",s:"غدد وسكري",g:"تعز",c:"عيادة الحياة",p:5000,r:4.8,t:3},
+{n:"د. إيمان الجنداري",s:"نفسية",g:"حضرموت",c:"عيادة السكينة",p:6000,r:4.9,t:2},
+{n:"د. ناصر الحاشدي",s:"جراحة عامة",g:"حجة",c:"مستشفى الأمين",p:7500,r:4.5,t:4},
+{n:"د. منى الريمي",s:"تغذية",g:"المحويت",c:"مركز العافية",p:3500,r:4.6,t:1}];
+const MEDS=[
+{n:"بنادول",gen:"باراسيتامول",alt:"أدول، باراسيتامول"},
+{n:"أوغمنتين",gen:"أموكسيسيلين/كلافولانات",alt:"كلافوكس"},
+{n:"فولتارين",gen:"ديكلوفيناك",alt:"ديكلوفيناك صوديوم"},
+{n:"كونكور",gen:"بيسوبرولول",alt:"بيسوبرولول"},
+{n:"أنسولين",gen:"أنسولين بشري",alt:"هيومولين"},
+{n:"فنتولين",gen:"سالبيوتامول",alt:"سالبوتامول"}];
+const PH=[
+{n:"صيدلية النور",g:"أمانة العاصمة",tel:"+967700000001",u:"قبل ساعة",st:[1,0,1,1,0,1]},
+{n:"صيدلية الأمل",g:"عدن",tel:"+967700000002",u:"قبل 3 ساعات",st:[1,1,0,0,1,1]},
+{n:"صيدلية السلام",g:"تعز",tel:"+967700000003",u:"أمس",st:[0,1,1,1,0,0]},
+{n:"صيدلية الرحمة",g:"حضرموت",tel:"+967700000004",u:"قبل ساعتين",st:[1,1,1,0,1,0]},
+{n:"صيدلية الحياة",g:"إب",tel:"+967700000005",u:"قبل 5 ساعات",st:[0,0,1,1,1,1]}];
+const SLOTS=["09:00","09:30","10:00","10:30","11:00","12:00","16:00","16:30","17:00"];
+let S={v:"home",gov:"",q:"",spec:"",doc:null,day:0,time:null,bk:[],pi:0,toast:"",role:null,lr:"patient"};
+const $=s=>document.querySelector(s);
+const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',steth:'<path d="M6 3v6a4 4 0 008 0V3"/><path d="M10 13v2a5 5 0 0010 0v-2"/><circle cx="20" cy="11" r="2"/>',pill:'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',store:'<path d="M3 9l1-5h16l1 5"/><path d="M4 9a2.5 2.5 0 005 0 2.5 2.5 0 006 0 2.5 2.5 0 005 0"/><path d="M5 12v8h14v-8"/><path d="M12 14v4M10 16h4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',back:'<path d="M9 6l6 6-6 6"/>',plus:'<path d="M12 5v14M5 12h14" stroke-width="2.6"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',logout:'<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const go=(v,x={})=>{Object.assign(S,{v},x);render();scrollTo(0,0)};
+const flash=t=>{S.toast=t;render();setTimeout(()=>{S.toast="";render()},2200)};
+const days=()=>[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return{w:i?d.toLocaleDateString("ar",{weekday:"short"}):"اليوم",d:d.toLocaleDateString("ar",{day:"numeric",month:"short"})}});
+const govSel=()=>`<select aria-label="المحافظة" onchange="S.gov=this.value;render()"><option value="">كل المحافظات</option>${GOVS.map(g=>`<option ${S.gov==g?"selected":""}>${g}</option>`).join("")}</select>`;
+const head=(t)=>`<div class="top"><h1>${t}</h1>${govSel()}</div>`;
+const chips=()=>`<div class="chips"><button class="chip ${S.spec?"":"on"}" onclick="S.spec='';render()">الكل</button>${SPECS.map(s=>`<button class="chip ${S.spec==s?"on":""}" onclick="S.spec='${s}';render()">${s}</button>`).join("")}</div>`;
+function home(){return `<div class="top"><div class="logo"><i>${ic('plus')}</i>طبيبي</div>${govSel()}</div>
+<p class="mute" style="margin-bottom:12px">احجز عيادتك، واعرف أين يتوفر دواؤك في كل محافظات اليمن.</p>
+<div class="search"><span>⌕</span><input class="inp" id="hq" placeholder="ابحث عن طبيب أو تخصص أو دواء" onkeydown="if(event.key=='Enter')hs()"></div>
+<div class="tiles"><button class="tile t1" onclick="go('docs',{q:''})"><em>${ic('steth')}</em><span><b>احجز طبيبًا</b><br><small>أطباء كل المحافظات</small></span></button>
+<button class="tile t2" onclick="go('meds',{q:''})"><em>${ic('pill')}</em><span><b>ابحث عن دواء</b><br><small>وأقرب صيدلية متوفر فيها</small></span></button></div>
+<h2>التخصصات</h2><div class="chips">${SPECS.slice(0,9).map(s=>`<button class="chip" onclick="go('docs',{spec:'${s}',q:''})">${s}</button>`).join("")}<button class="chip on" onclick="go('docs',{q:'',spec:''})">كل التخصصات (${SPECS.length.toLocaleString('ar')})</button></div>
+<h2>خدمات اليوم</h2><div class="card row"><div class="av">${ic('clock')}</div><div class="grow"><b>تتبع الدور مباشرة</b><div class="mute">اعرف رقمك ومتى يحين موعدك دون انتظار طويل</div></div></div>
+<p class="credit">تطوير: أحمد السقلدي</p>`}
+function hs(){const q=$("#hq").value.trim();const isMed=MEDS.some(m=>m.n.includes(q)||m.gen.includes(q));go(isMed&&q?"meds":"docs",{q,spec:""})}
+function docs(){const L=DOCS.filter(d=>(!S.gov||d.g==S.gov)&&(!S.spec||d.s==S.spec)&&(!S.q||(d.n+d.s+d.c).includes(S.q)));
+return head("الأطباء")+`<div class="search"><span>⌕</span><input class="inp" value="${S.q.replace(/"/g,"")}" placeholder="اسم الطبيب أو العيادة" oninput="S.q=this.value;lst()"></div><div style="margin-top:12px">${chips()}</div><div id="lst" style="margin-top:12px">${dl(L)}</div>`}
+function dl(L){return L.length?L.map(d=>`<button class="card" onclick="go('book',{doc:${DOCS.indexOf(d)},day:0,time:null})"><div class="row"><div class="av">👨‍⚕️</div><div class="grow"><b>${d.n}</b><div class="mute">${d.s} · ${d.c}</div><div class="mute">${d.g}</div></div></div><div class="sp" style="margin-top:10px"><span class="price">${d.p.toLocaleString("ar")} ريال</span><span class="mute">${ic('star')} ${d.r.toLocaleString("ar")}</span></div></button>`).join(""):`<div class="empty">لا يوجد أطباء مطابقون.<br>جرّب محافظة أو تخصصًا آخر.</div>`}
+function lst(){const L=DOCS.filter(d=>(!S.gov||d.g==S.gov)&&(!S.spec||d.s==S.spec)&&(!S.q||(d.n+d.s+d.c).includes(S.q)));$("#lst").innerHTML=dl(L)}
+function book(){const d=DOCS[S.doc],D=days();return `<button class="back" onclick="go('docs')">${ic('back')} رجوع</button>
+<div class="card"><div class="row"><div class="av">👨‍⚕️</div><div class="grow"><b style="font-size:18px">${d.n}</b><div class="mute">${d.s} · ${d.c}</div><div class="mute">${d.g}</div></div></div><div class="sp" style="margin-top:10px"><span class="mute">سعر الكشف</span><span class="price">${d.p.toLocaleString("ar")} ريال</span></div></div>
+<h2>اختر اليوم</h2><div class="days">${D.map((x,i)=>`<button class="day ${S.day==i?"on":""}" onclick="S.day=${i};S.time=null;render()"><b>${x.w}</b><br>${x.d}</button>`).join("")}</div>
+<h2>اختر الوقت</h2><div class="slots">${SLOTS.map((t,i)=>`<button class="slot ${S.time==t?"on":""}" ${(i*3+S.day*2+S.doc)%5==0?"disabled":""} onclick="S.time='${t}';render()">${t}</button>`).join("")}</div>
+<button class="btn" ${S.time?"":"disabled"} onclick="confirmB()">تأكيد الحجز</button><p class="mute" style="text-align:center;margin-top:8px">الدفع عند الحضور إلى العيادة</p>`}
+function confirmB(){const D=days()[S.day];S.bk.unshift({d:S.doc,w:D.w+" "+D.d,t:S.time,no:d3()});S.v="bk";S.time=null;flash("تم تأكيد حجزك")}
+const d3=()=>Math.floor(Math.random()*8)+3;
+function bk(){return head("حجوزاتي")+(S.bk.length?S.bk.map(b=>{const d=DOCS[b.d];return `<div class="card"><div class="sp"><b>${d.n}</b><span class="badge ok">مؤكد</span></div><div class="mute">${d.s} · ${d.c}</div><div class="sp" style="margin-top:8px"><span>${b.w} – ${b.t}</span><span class="price">رقمك ${b.no.toLocaleString("ar")}</span></div></div>`}).join(""):`<div class="empty">لا توجد حجوزات بعد.<br><button class="btn alt" onclick="go('docs')">احجز طبيبًا</button></div>`)}
+function meds(){const L=medL();return head("الأدوية")+`<div class="search"><span>⌕</span><input class="inp" value="${S.q.replace(/"/g,"")}" placeholder="اسم الدواء أو المادة الفعالة" oninput="S.q=this.value;$('#ml').innerHTML=medL()"></div><div id="ml" style="margin-top:14px">${L}</div>`}
+function medL(){const q=S.q.trim();const ms=MEDS.map((m,i)=>({m,i})).filter(({m})=>!q||(m.n+m.gen).includes(q));
+if(!ms.length)return `<div class="empty">لم نجد هذا الدواء.<br>تأكد من الاسم أو جرّب المادة الفعالة.</div>`;
+return ms.map(({m,i})=>{const P=PH.filter(p=>!S.gov||p.g==S.gov);const any=P.some(p=>p.st[i]);
+return `<h2 style="margin:14px 0 8px">${m.n} <span class="mute" style="font-weight:400">${m.gen}</span></h2>`+(P.length?P.map(p=>`<div class="card"><div class="sp"><b>${p.n}</b><span class="badge ${p.st[i]?"ok":"no"}">${p.st[i]?"متوفر":"غير متوفر"}</span></div><div class="mute">${p.g} · آخر تحديث ${p.u}</div>${p.st[i]?`<a class="call" href="tel:${p.tel}">${ic('phone')} اتصل بالصيدلية</a>`:""}</div>`).join(""):`<div class="empty">لا توجد صيدليات مسجلة في هذه المحافظة بعد.</div>`)+(P.length&&!any?`<div class="card" style="background:var(--tint)"><b>بدائل مقترحة:</b> ${m.alt}<div class="mute">استشر الصيدلي أو طبيبك قبل استبدال الدواء.</div></div>`:"")}).join("")}
+function pharm(){const p=PH[S.pi];return `<div class="top"><h1>لوحة الصيدلية</h1></div><div class="card" style="background:var(--tint)"><b>${p.n}</b><div class="mute">${p.g} · آخر تحديث ${p.u}</div></div><h2>حالة الأدوية</h2>
+${MEDS.map((m,i)=>`<div class="card sp"><div><b>${m.n}</b><div class="mute">${m.gen}</div></div><button class="sw ${p.st[i]?"on":""}" role="switch" aria-checked="${!!p.st[i]}" aria-label="${m.n}" onclick="tog(${i})"></button></div>`).join("")}
+<p class="mute" style="text-align:center">غيّر الحالة ثم افتح «الأدوية» لترى النتيجة فورًا عند المرضى.</p>`}
+function tog(i){const p=PH[S.pi];p.st[i]=p.st[i]?0:1;p.u="الآن";render()}
+const ROLES={patient:["مريض","احجز موعدًا وابحث عن دواء","user"],doctor:["طبيب","جدول يومك وقائمة الانتظار","steth"],pharmacy:["صيدلية","حدّث توفر الأدوية","store"],admin:["مدير المنصة","إدارة الأطباء والصيدليات","shield"]};
+function login(){return `<div class="logo" style="justify-content:center;margin:24px 0 6px"><i>${ic('plus')}</i>طبيبي</div><p class="mute" style="text-align:center;margin-bottom:18px">سجّل الدخول حسب نوع حسابك</p><div class="rg">${Object.entries(ROLES).map(([k,[t,d,i]])=>`<button class="rc ${S.lr==k?"on":""}" onclick="S.lr='${k}';render()"><em>${ic(i)}</em><b>${t}</b><small>${d}</small></button>`).join("")}</div><input class="inp" type="tel" inputmode="numeric" dir="ltr" aria-label="رقم الجوال" placeholder="رقم الجوال" style="margin-top:14px"><input class="inp" type="password" aria-label="كلمة المرور" placeholder="كلمة المرور" style="margin-top:10px"><button class="btn" onclick="enter()">دخول كـ${ROLES[S.lr][0]}</button>${S.lr=="patient"?`<button class="btn alt" onclick="enter()">إنشاء حساب مريض جديد</button>`:`<p class="mute" style="text-align:center;margin-top:10px">حسابات الأطباء والصيدليات تُفعَّل بعد موافقة مدير المنصة.</p>`}<p class="credit">تطوير: أحمد السقلدي</p>`}
+function enter(){S.role=S.lr;S.v={patient:"home",doctor:"dash",pharmacy:"pharm",admin:"admin"}[S.role];render();scrollTo(0,0)}
+const Q=[{n:"محمد س.",t:"09:00",s:"تمت"},{n:"فاطمة ع.",t:"09:30",s:"داخل"},{n:"علي ح.",t:"10:00",s:"ينتظر"},{n:"أمل ق.",t:"10:30",s:"ينتظر"},{n:"صالح م.",t:"11:00",s:"ينتظر"}];
+function dash(){const w=Q.filter(x=>x.s=="ينتظر").length;return `<div class="top"><h1>اليوم</h1></div><div class="card" style="background:var(--tint)"><b>د. سامي الحداد</b><div class="mute">باطنية · مركز الشفاء الطبي</div></div><div class="tiles" style="margin-top:0"><div class="card" style="margin:0"><div class="mute">في الانتظار</div><b style="font-size:26px">${w.toLocaleString("ar")}</b></div><div class="card" style="margin:0"><div class="mute">حجوزات اليوم</div><b style="font-size:26px">${Q.length.toLocaleString("ar")}</b></div></div><button class="btn" onclick="nextQ()" ${w||Q.some(x=>x.s=="داخل")?"":"disabled"}>استدعاء المريض التالي</button><h2>قائمة المرضى</h2>${Q.map(x=>`<div class="card sp"><div><b>${x.n}</b><div class="mute">${x.t}</div></div><span class="badge ${x.s=="داخل"?"ok":x.s=="تمت"?"bd":"bw"}">${x.s}</span></div>`).join("")}`}
+function nextQ(){const a=Q.find(x=>x.s=="داخل");if(a)a.s="تمت";const n=Q.find(x=>x.s=="ينتظر");if(n)n.s="داخل";render()}
+const PD=[{n:"د. جميل الأكوع",k:"طبيب · باطنية",g:"صنعاء",s:0},{n:"صيدلية الفجر",k:"صيدلية",g:"المهرة",s:0},{n:"د. شيماء الصبري",k:"طبيب · أطفال",g:"لحج",s:0}];
+function admin(){return `<div class="top"><h1>لوحة التحكم</h1></div><div class="tiles" style="margin-top:0">${[["الأطباء",DOCS.length],["الصيدليات",PH.length],["المرضى",1284],["حجوزات اليوم",96]].map(([t,v])=>`<div class="card" style="margin:0"><div class="mute">${t}</div><b style="font-size:26px">${v.toLocaleString("ar")}</b></div>`).join("")}</div><h2>طلبات الانضمام</h2>${PD.map((p,i)=>`<div class="card"><div class="sp"><div><b>${p.n}</b><div class="mute">${p.k} · ${p.g}</div></div>${p.s?`<span class="badge ${p.s==1?"ok":"no"}">${p.s==1?"مقبول":"مرفوض"}</span>`:""}</div>${p.s?"":`<div class="row" style="margin-top:10px"><button class="btn" style="margin:0" onclick="dec(${i},1)">قبول</button><button class="btn alt" style="margin:0" onclick="dec(${i},2)">رفض</button></div>`}</div>`).join("")}`}
+function dec(i,v){PD[i].s=v;render()}
+function acct(){const r=ROLES[S.role];return `<div class="top"><h1>حسابي</h1></div><div class="card row"><div class="av">${ic(r[2])}</div><div class="grow"><b>${r[0]}</b><div class="mute">حساب تجريبي</div></div></div><button class="btn alt" onclick="S.role=null;render()">${ic('logout')} تسجيل الخروج</button>`}
+function render(){const V={home,docs,book,bk,meds,pharm,login,dash,admin,acct};if(!S.role)S.v="login";$("#m").innerHTML=V[S.v]()+(S.toast?`<div class="toast" role="status">${S.toast}</div>`:"");
+const NR={patient:[["home","home","الرئيسية"],["docs","steth","الأطباء"],["meds","pill","الأدوية"],["bk","cal","حجوزاتي"],["acct","user","حسابي"]],doctor:[["dash","cal","اليوم"],["acct","user","حسابي"]],pharmacy:[["pharm","pill","الأدوية"],["acct","user","حسابي"]],admin:[["admin","shield","لوحة التحكم"],["acct","user","حسابي"]]};const N=S.role?NR[S.role]:[];$("#nav").style.display=N.length?"grid":"none";$("#nav").style.gridTemplateColumns=`repeat(${N.length||1},1fr)`;
+const cur=S.v=="book"?"docs":S.v;
+$("#nav").innerHTML=N.map(([v,i,t])=>`<button class="${cur==v?"on":""}" onclick="go('${v}',{q:'',spec:''})"><span>${ic(i)}</span>${t}</button>`).join("");document.querySelectorAll(".search span").forEach(e=>e.innerHTML=ic("search"));document.querySelectorAll(".av").forEach(e=>{if(!e.firstElementChild)e.innerHTML=ic("user")})}
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
